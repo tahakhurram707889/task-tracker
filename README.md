@@ -6,6 +6,18 @@
 - Firebase project with Firestore enabled
 - Firebase service account JSON encoded as base64
 
+## Deploy to Vercel
+
+Import this repository into Vercel with the repository root (`.`) as the Root Directory. The root `package.json` provides the install/build entry point, `vercel.json` publishes `frontend/dist`, and `api/[...path].js` sends `/api/*` requests to the Express backend. The production frontend uses same-origin `/api/tasks` requests by default.
+
+Set these Vercel environment variables for Production (and Preview if desired):
+
+- `FIREBASE_SERVICE_ACCOUNT_BASE64`: base64 encoded Firebase service account JSON with Firestore access.
+- `CLIENT_URL`: the deployed frontend origin, for example `https://your-project.vercel.app` (needed for browser requests from a different origin; same-origin requests do not require CORS).
+- `PORT` is optional on Vercel; Vercel supplies the server environment.
+
+No `VITE_API_URL` is needed when the frontend and API are deployed together. For separate deployments, set it to the backend's origin and set the backend's `CLIENT_URL` to the frontend origin.
+
 ## Run the backend
 
 1. Open a terminal in `backend/` and install dependencies:

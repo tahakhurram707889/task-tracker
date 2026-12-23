@@ -1,4 +1,7 @@
-const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+const configuredBaseUrl = import.meta.env.VITE_API_URL;
+const baseUrl = (configuredBaseUrl === undefined
+  ? (import.meta.env.PROD ? '' : 'http://localhost:5000')
+  : configuredBaseUrl).replace(/\/$/, '');
 const endpoint = `${baseUrl}/api/tasks`;
 
 async function request(path = '', options = {}) {
